@@ -17,7 +17,7 @@ Sign in to GitHub with access to this repository. Check **Settings > System > Ab
 - **Portable:** Extract the ZIP to a folder and run `Scenes.exe`. No setup is required.
 
 The [latest release](https://github.com/rusty-win-tools/Scenes/releases/latest) includes standalone executables and checksums.
-To check a download, compare its `Get-FileHash` result in PowerShell with the entry for that filename in `SHA256SUMS.txt` (portable files) or `MSI-SHA256SUMS.txt` (installers).
+To check a download, compare its `Get-FileHash` result in PowerShell with the entry for that filename in `SHA256SUMS.txt`.
 
 ## Make and apply a scene
 
@@ -50,6 +50,25 @@ Pause before editing or restoring. An external wallpaper, display arrangement or
 `%LOCALAPPDATA%\Scenes` stores `scenes.json` (names, file paths, fingerprints, monitor IDs and rules), `recovery.json`, local picture copies in `recovery-images`, appearance and a session lock. Files are not encrypted. Backups are shared by content; older copies may remain after changing scenes or deleting profiles. They are not automatically deleted because Windows may still use one. To clear all recovery data, first set a picture outside that folder in Windows, close Scenes, then remove `recovery.json` and `recovery-images` only if you no longer need recovery. If settings are damaged, preserve and move the affected JSON file while Scenes is closed.
 
 No account, network service, uploads or desktop capture. **Ctrl+N** new · **Ctrl+O** choose picture · **Ctrl+S** save in Studio · **F5** refresh · **Ctrl+B** compact sidebar · **Esc** dismiss a dialog. Light/dark sidebar controls affect this app only.
+
+## Worksets and offline guide
+
+Open **Worksets** from the sidebar or press **Ctrl+Alt+J**. Search page names,
+saved worksets and the built-in guide. Press Enter to open the first matching page.
+Choose **Build**, add pages in the order you use them, rearrange the steps and
+save a named workset. Reopen it under **Saved** and choose a step to go there.
+Press **Ctrl+Alt+J** again to pick up at the next step. A step changes the view;
+it never automatically runs a command. Up to 24 worksets are stored locally in
+`worksets.txt` alongside appearance settings.
+
+To reuse inputs, drop them into the app first. **Attach last drop** adds up to
+64 local paths to a draft. Saving records the paths in plain text, not the files
+or unsaved changes. Review the list and use **Open inputs in this view** to send
+it through the normal drop handler. Existing format and item limits still apply.
+Removing a workset never removes source files.
+
+From Hub or a shortcut, `Scenes.exe --handoff "C:\Example\input"` routes local
+paths through the same import flow at startup. Use supported input types only.
 
 ## Build and test
 
