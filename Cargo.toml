@@ -1,0 +1,25 @@
+[package]
+name = "scenes"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+pulse_ui = { path = "ui" }
+anyhow = "1"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["bmp", "jpeg", "png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+windows = { version = "0.62.2", features = [
+    "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Power",
+    "Win32_System_SystemInformation", "Win32_System_WindowsProgramming", "Win32_UI_Shell",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 2
+strip = true
