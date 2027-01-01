@@ -383,7 +383,7 @@ impl Engine {
                     .share_mode(0)
                     .open(dir.join("session.lock"))
                     .context(
-                        "Cannot open the Scenes profile. Close any other Scenes preview first.",
+                        "Cannot open the Scenes profile. Close any other Scenes window first.",
                     )?,
             );
         }
