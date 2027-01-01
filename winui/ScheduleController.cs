@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 
 namespace RustyPreview;
@@ -52,13 +53,20 @@ public sealed partial class MainWindow
         revision = pending.GetProperty("revision").GetInt64();
         var plans = pending.GetProperty("rules").Deserialize<ApprovedRule[]>(SceneJson) ?? [];
         var winner = pending.GetProperty("schedule").GetProperty("winner").GetString();
-        var background = new CheckBox { Content = "Also allow these rules when another app has focus or Scenes is minimized" };
+        const string backgroundLabel = "Also allow these rules when another app has focus or Scenes is minimized";
+        var background = new CheckBox { Content = Wrap(backgroundLabel), HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch };
+        AutomationProperties.SetName(background, backgroundLabel);
         var review = Stack(Wrap($"Current match: {winner ?? "Keep current wallpaper"}"),
             Wrap("Allow these saved rules to change the wallpaper, layout and color on every connected display while Scenes is in the foreground? The winner can apply immediately."),
             background,
             Wrap("Use static Pictures only, not Spotlight or slideshows. The first change replaces the previous recovery point and saves local backup pictures. Changes made elsewhere pause the schedule."));
         foreach (var plan in plans)
-            review.Children.Add(Card(Stack(Heading(plan.Name), Wrap(plan.Rule), Wrap(Describe(plan.Desktop)))));
+        {
+            var sheet = DesktopSheet(plan.Name, plan.Desktop);
+            sheet.Children.Insert(1, SceneText(plan.Rule));
+            review.Children.Add(Card(sheet));
+        }
         var dialog = new ContentDialog
         {
             Title = "Allow automatic wallpaper changes?",
